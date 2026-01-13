@@ -1,13 +1,25 @@
 import { medicines } from "@/data/medicines";
 
-export default function MedicineDetail({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const medicine = medicines.find((m) => m.slug === params.slug);
+type PageProps = {
+  params: Promise<{ slug: string }>;
+};
 
-  if (!medicine) return <p>Medicine not found</p>;
+export default async function MedicineDetail({ params }: PageProps) {
+  const { slug } = await params;
+
+  const medicine = medicines.find(
+    (m) => m.slug === slug
+  );
+
+  if (!medicine) {
+    return (
+      <div className="px-10 py-20 text-center">
+        <h1 className="text-2xl font-semibold text-red-600">
+          Medicine not found
+        </h1>
+      </div>
+    );
+  }
 
   return (
     <main className="px-6 md:px-20 py-16">
@@ -17,15 +29,16 @@ export default function MedicineDetail({
 
       <img
         src={medicine.image}
-        className="h-64 mb-6"
         alt={medicine.name}
+        className="h-64 mb-6"
       />
 
-      <p><strong>Composition:</strong> {medicine.composition}</p>
-      <p className="mt-4"><strong>Usage:</strong> {medicine.usage}</p>
+      <p>
+        <strong>Composition:</strong> {medicine.composition}
+      </p>
 
-      <p className="mt-6 text-gray-600">
-        *This information is for educational purposes only.
+      <p className="mt-4">
+        <strong>Usage:</strong> {medicine.usage}
       </p>
     </main>
   );

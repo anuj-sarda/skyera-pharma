@@ -10,7 +10,9 @@ export default function MedicineCard({ medicine }: any) {
           className="h-40 w-full object-contain mb-4"
         />
         <h2 className="text-xl font-semibold">{medicine.name}</h2>
-        <p className="text-gray-600 mt-2">{medicine.shortDescription}</p>
+        <p className="text-gray-600 mt-2">
+          {medicine.shortDescription}
+        </p>
       </div>
     </Link>
   );
